@@ -15,11 +15,14 @@ Since it hides all custom ROM-related files, this feature may lead to instabilit
 This is the same as the Hide Custom ROM Paths, but this feature scans the gapps-related paths and executes the `sus_path`
 ## Hide Revanced (YT/YTM)
 This feature scans the Revanced module mount on `/proc/self/mounts` and then uses `sus_mount` and `try_umount` to hide those paths. Currently, the only apps that hide it are `com.google.android.youtube` and `com.google.android.apps.youtube.music`
+
 ## Spoof CMDLine
-Spoof CMDLine changes the CMDLine props on `/proc/cmdline`. Since that path is read-only, this feature copies a cmdline file first, then changes the props, then after that, executes the `set_cmdline_or_bootconfig` or `set_proc_cmdline` for spoofing depending on what SUSFS is installed on the kernel. Currently, the only props that are spoofed are `androidboot.verifiedbootstate=orange`, `androidboot.verifiedbootstate=green`, `androidboot.hwname`, and `androidboot.product.hardware.sku`
+Spoof CMDLine changes the CMDLine props on `/proc/cmdline`. Since that path is read-only, this feature copies a cmdline file first, then changes the props, then after that, executes the `set_cmdline_or_bootconfig` or `set_proc_cmdline` for spoofing depending on what SUSFS is installed on the kernel. Currently, the only props that are spoofed are `androidboot.verifiedbootstate=green`, `androidboot.hwname`, and `androidboot.product.hardware.sku`
+
 ## Hide KSU Loops
 This feature finds the KernelSU loops on `/proc/fs/jbd2/` and then uses `sus_path` on KernelSU loops on `/proc/fs/jbd2/` and `/proc/fs/ext4/`. This feature is mainly used on KernelSU that uses `OverlayFS` instead of the newer `Magic Mount` on some KernelSU Forks. This is due to the KernelSU Sparse image file `modules.img`, and then it gets leaked on /proc/fs/jbd2/ and /proc/fs/ext4/. If you're using a magic mount or KernelSU Next, it's best to disable this feature.
-Some ROMs still detect this one, so the best advice is to use a magic mount KernelSU Fork.
+Some ROMs still detect this one, so the best advice is to use a magic mount KernelSU Fork or KernelSU Next.
+
 ## Force Hide LSPosed Mounts
 This is an old feature to hide dex2oat mounts on older LSPosed module. If you're using a newer one like jing matrix and LSPosed Internal Version, it's best not to use this feature.
 
