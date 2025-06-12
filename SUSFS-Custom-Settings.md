@@ -23,7 +23,7 @@ Spoof CMDLine changes the CMDLine props on `/proc/cmdline`. Since that path is r
 This feature finds the KernelSU loops on `/proc/fs/jbd2/` and then uses `sus_path` on KernelSU loops on `/proc/fs/jbd2/` and `/proc/fs/ext4/`. This feature is mainly used on KernelSU that uses `OverlayFS` instead of the newer `Magic Mount` on some KernelSU Forks. This is due to the KernelSU Sparse image file `modules.img`, and then it gets leaked on /proc/fs/jbd2/ and /proc/fs/ext4/. If you're using a magic mount or KernelSU Next, it's best to disable this feature.
 Some ROMs still detect this one, so the best advice is to use a magic mount KernelSU Fork or KernelSU Next.
 
-## Force Hide LSPosed Mounts
+## Force Hide dex2oat Mounts (Formerly as Force Hide LSPosed Mounts)
 This is an old feature to hide dex2oat mounts on older LSPosed module. If you're using a newer one like jing matrix and LSPosed Internal Version, it's best not to use this feature.
 
 ## Manual Custom SUSFS Settings
