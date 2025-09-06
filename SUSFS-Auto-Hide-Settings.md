@@ -16,6 +16,6 @@
 * This will try_umount for all Zygote System Processes aside from the userspace apps and processes
 * This could cause issues on some roms/devices, so it's better to turn off this feature if it happens
 
-## Try Umount for Zygot Isolation service
+## Try Umount for Zygote Isolation service
 * This will try_umount for all Zygote Isolation services aside from the userspace apps, service and processes
 * This will fix the detection leak on some detectors, as normally, mounts will only hide them on non-isolated services, but the mounts are still exposed in the isolation services.
