@@ -42,6 +42,13 @@ This section is for power users only and knows what they're doing, and this may 
   * This section is where you want to add your paths that will execute the `add_sus_path_loop` on boot
   * The difference with `sus_path` and `sus_path_loop` is that on `sus_path_loop`, the added `sus_path` will be flagged as `sus_path` again per each zygote spawned non-rooted process (This could be used when the file path is changing or updated) 
   * Paths that involve /sdcard or /sdcard/Android/Data would not be supported
+* ### Custom sus_map
+  * This section is where you want to add your mount paths that will execute the `add_sus_map` on boot
+  * Allow hiding mmapped real file from `/proc/<pid>/[maps|smaps|smaps_rollup|map_files|mem|pagemap]`
+  * It does NOT support hiding for anon memory.
+  * It does NOT hide any inline hooks or plt hooks caused by the injected library itself.
+  * It may not be able to evade detections by apps that implement good injection detection.
+  * Effective only on zygote spawned umounted user app process.
 * ### Custom sus_mount
   * This section is where you want to add your mount paths that will execute the `add_sus_mount` on boot
 * ### Custom try_umount
