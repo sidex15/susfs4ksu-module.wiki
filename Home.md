@@ -3,6 +3,10 @@
 This module installs a userspace helper tool called **ksu_susfs** and **sus_su** into /data/adb/ksu and provides a script to communicate with SUSFS kernel.
 This module provides root hiding for KernelSU on the kernel level.
 
+## Table of contents
+* [SUSFS Auto Hide Settings](https://github.com/sidex15/susfs4ksu-module/wiki/SUSFS-Auto-Hide-Settings)
+* [SUSFS Custom Settings](https://github.com/sidex15/susfs4ksu-module/wiki/SUSFS-Custom-Settings)
+
 ## Notes
 - Make sure you have a custom kernel with SUSFS patched in it. Check the custom kernel source to see if it has SUSFS.
 - Make sure the kernel is using SUSFS 1.5.2 or later for effective hide.
@@ -12,13 +16,13 @@ This module provides root hiding for KernelSU on the kernel level.
 - Recommended to use [bindhosts](https://github.com/backslashxx/bindhosts) if you want to use systemless hosts
 
 ## Spoofing Kernel Uname guide on Revision 16+
-In the new R16 of SUSFS includes a new parameter called "Spoof Kernel Build". this may confuse some users about what those are.
+The new R16 of SUSFS includes a new parameter called "Spoof Kernel Build". This may confuse some users about what those are.
 
-In the kernel version it affects this part:
+In the kernel version, it affects this part:
 ```
 6.1.75-android14-11-g16c5f6cd5e9b-ab12268515
 ```
-While on the Kernel Build part is this:
+While on the Kernel Build part, this is:
 ```
 #1 SMP PREEMPT Fri Aug 23 03:08:10 UTC 2024
 ```
