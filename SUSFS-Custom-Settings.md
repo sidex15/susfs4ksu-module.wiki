@@ -8,7 +8,7 @@ Since it hides all custom ROM-related files, this feature may lead to instabilit
   * It hides the 'lineage' related strings on `vendor_sepolicy.cil` by removing 'lineage' in `/vendor/etc/selinux/vendor_sepolicy.cil`. After that, it gets mounted and hides it by using sus_mount, then uses `sus kstat` to spoof the file properties of the file to its original.
 * ### Hide Compat Matrix
   * This is also the same as the Hide Vendor SEPolicy, but it hides the 'lineage' related strings on `/system/etc/vintf/compatibility_matrix.device.xml`
-* ### Spoof Service List
+* ### Spoof Service List (deprecated on Revision 25 due to so many detection vectors)
   * This one spoofs the 'lineage' related strings on `/system/bin/service`. This one is a workaround method for hiding it on Native Detector by Reveny, but they have another way to detect it on the latest update. So this feature is ancient.
 
 ## Hide GAPPS
@@ -38,10 +38,28 @@ This is an old feature to hide dex2oat mounts on the older LSPosed module. If yo
 This section is for power users only and knows what they're doing, and this may cause a bootloop or soft brick of your device if you add paths recklessly, so **DO IT AT YOUR OWN RISK**
 * ### Custom sus_path
   * This section is where you want to add your paths that will execute the `add_sus_path` on boot
+  * You could set the max tries (in seconds) if the path does not yet exist on boot-completed and beyond. (Revision 25)
+  * Example format (Revision 25)
+  ```
+  # format: <path> <check max tries>
+  # example
+  # /system/addon.d # by default max tries is disabled
+  # /vendor/bin/install-recovery.sh 1 # try to check only once
+  # /system/bin/install-recovery.sh 15 # try to check for 15 seconds
+  ```
 * ### Custom sus_path_loop
   * This section is where you want to add your paths that will execute the `add_sus_path_loop` on boot
   * The difference with `sus_path` and `sus_path_loop` is that on `sus_path_loop`, the added `sus_path` will be flagged as `sus_path` again per each zygote spawned non-rooted process (This could be used when the file path is changing or updated) 
   * Paths that involve /sdcard or /sdcard/Android/Data would not be supported
+  * You could set the max tries (in seconds) if the path does not yet exist on boot-completed and beyond. (Revision 25)
+  * Example format (Revision 25)
+  ```
+  # format: <path> <check max tries>
+  # example
+  # /system/addon.d # by default max tries is disabled
+  # /vendor/bin/install-recovery.sh 1 # try to check only once
+  # /system/bin/install-recovery.sh 15 # try to check for 15 seconds
+  ```
 * ### Custom sus_map (Late v1.5.12+)
   * This section is where you want to add your mount paths that will execute the `add_sus_map` on boot
   * Allow hiding mmapped real file from `/proc/<pid>/[maps|smaps|smaps_rollup|map_files|mem|pagemap]`
@@ -53,3 +71,12 @@ This section is for power users only and knows what they're doing, and this may 
   * This section is where you want to add your mount paths that will execute the `add_sus_mount` on boot
 * ### Custom try_umount
   * This section is where you want to add your mount paths that will execute the `add_try_umount` on boot
+* ### Custom open_redirect
+  * This section is where you want to add your mount paths that will execute the `add_open_redirect` on boot
+  * Example format:
+  ```
+  # 0 = Execute on boot-completed.sh
+  # 1 = Execute on service.sh
+  # <original_path> <redirected_path> <0 or 1>
+  # /system/bin/service /data/adb/susfs4ksu/service_redirected 0
+  ```
